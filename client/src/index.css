@@ -849,3 +849,263 @@ input:focus, select:focus {
     flex-wrap: wrap;
   }
 }
+
+
+
+/* ==================================
+   Reports page
+================================== */
+
+.report-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.report-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: #edf3f1;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.report-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.report-tab:hover {
+  background: #dcebe5;
+}
+
+.report-tab.active {
+  background: var(--primary);
+  color: white;
+}
+
+.report-tab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.report-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.report-period {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-period > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.report-period strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+.reading-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reading-status.recorded {
+  background: #e5f4ee;
+  color: var(--primary-dark);
+}
+
+.reading-status.pending {
+  background: #f1f5f4;
+  color: var(--muted);
+}
+
+/* Report summary */
+
+.report-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.summary-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #e5f4ee;
+  color: var(--primary);
+}
+
+.report-summary p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+
+/* Daily glucose chart */
+
+.glucose-chart {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  padding: 24px 8px 65px 0;
+}
+
+.chart-axis {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chart-axis span {
+  line-height: 0;
+}
+
+.chart-plot {
+  height: 220px;
+  position: relative;
+}
+
+.chart-gridlines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-gridlines > div {
+  border-top: 1px dashed var(--border);
+}
+
+.chart-columns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart-column {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.chart-bar {
+  position: relative;
+  width: 65%;
+  max-width: 70px;
+  background: var(--primary);
+  border-radius: 7px 7px 0 0;
+  transition: height 0.3s ease;
+}
+
+.chart-value {
+  position: absolute;
+  top: -23px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chart-missing {
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+
+.chart-labels {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart-labels span {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive reports */
+
+@media (max-width: 600px) {
+  .report-tabs {
+    width: 100%;
+  }
+
+  .report-tab {
+    flex: 1;
+    padding: 10px 8px;
+  }
+
+  .report-period strong {
+    font-size: 13px;
+  }
+
+  .report-summary {
+    gap: 12px;
+  }
+
+  .summary-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .glucose-chart {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
+    padding-bottom: 80px;
+  }
+
+  .chart-axis,
+  .chart-plot {
+    height: 180px;
+  }
+
+  .chart-columns,
+  .chart-labels {
+    gap: 5px;
+  }
+
+  .chart-labels span {
+    font-size: 10px;
+  }
+
+  .chart-value {
+    font-size: 11px;
+  }
+}
